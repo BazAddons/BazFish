@@ -206,16 +206,22 @@ local function fishingBackground(f)
         top, bottom)
 end
 
+-- Only explicit closes restore gear. The combat driver also hides the panel.
+function host:ClosePanel()
+    if self:Get("restoreOnClose") and BazFishGear and (self:HasPole() or BazFishGear.restoring) then
+        self:SwapGear()
+    end
+    self.preview = nil
+    self.dismissed = self.active
+    self:SyncPanel()
+    self:SyncSpace()
+end
+
 local function build()
     local f = host:CreateWindow({
         name = "BazFishPanel", titleBar = true, title = "BazFish", icon = 136245,
         width = 372, height = fullHeight, close = true,
-        onClose = function()
-            host.preview = nil
-            host.dismissed = host.active
-            host:SyncPanel()
-            host:SyncSpace()
-        end,
+        onClose = function() host:ClosePanel() end,
         portraitActions = {
             tooltip = function(tip)
                 tip:AddLine("Left-click to toggle compact mode", 1,1,1)

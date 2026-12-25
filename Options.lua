@@ -40,6 +40,14 @@ Add("appearance", "fontFace", "Font", "select", "baz", {
 })
 
 Section("casting", "Casting", 3)
+Add("casting", "autoEquipPole", "Equip pole when opening BazFish", "toggle", false, {
+    desc = "Opening the panel with the macro outside combat saves your weapons and equips the first unlocked pole in your bags. Click the weapon icon to switch back.",
+    disabled = function() return not host:Get("enabled") end,
+})
+Add("casting", "restoreOnClose", "Restore weapons when closing BazFish", "toggle", false, {
+    desc = "Close with the macro or title-bar X outside combat to re-equip the main hand and off-hand saved by BazFish. Finish your cast first. Temporary hides leave gear alone.",
+    disabled = function() return not host:Get("enabled") end,
+})
 Add("casting", "spaceFishing", "Fish with Space", "toggle", true, {
     desc = "With a pole equipped outside combat, press Space to cast. Press again at the splash to reel in. Unequip the pole to restore your normal key.",
     disabled = function() return not host:Get("enabled") end,

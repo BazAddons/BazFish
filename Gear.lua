@@ -45,7 +45,7 @@ local function find(saved, skip)
     end
 end
 
--- Only run equipment actions from the player's button click.
+-- Only run equipment actions from a player click or explicit open command.
 local function equip(item, slot)
     C_Container.PickupContainerItem(item.bag,item.slot)
     if not CursorHasItem() then return false end
@@ -121,11 +121,22 @@ function host:SwapGear()
     end
 end
 
-host:AddCommand("open","open BazFish to equip a pole or close the preview",function()
-    if InCombatLockdown() then return host:Print("Open BazFish outside combat.") end
+local function togglePanel()
+    if InCombatLockdown() then return host:Print("Toggle BazFish outside combat.") end
     if not host:Get("enabled") then return host:Print("Enable the fishing panel in /bazfish first.") end
+    if host.panel and host.panel:IsShown() then return host:ClosePanel() end
     host.dismissed = nil
-    if not host.active then host.preview = not host.preview end
+    if not host.active then
+        host.preview = true
+        -- Only equip on an explicit open. A refresh or a pending off-hand
+        -- restore must never trigger a second equipment swap.
+        if host:Get("autoEquipPole") and not BazFishGear and not host:HasPole() then
+            host:SwapGear()
+        end
+    end
     host:SyncPanel()
     host:SyncSpace()
-end)
+end
+
+host:AddCommand("toggle", "show or close BazFish", togglePanel)
+host:AddCommand("open", "alias for /bazfish toggle", togglePanel)

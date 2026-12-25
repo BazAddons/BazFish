@@ -1,6 +1,6 @@
 # BazFish
 
-![Forever 1.60.1](https://img.shields.io/badge/Forever-1.60.1-c69b3a) [![Build](https://github.com/BazAddons/BazFish/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/BazAddons/BazFish/actions/workflows/release.yml) [![website bazaddons.com](https://img.shields.io/badge/website-bazaddons.com-e8590c)](https://bazaddons.com)
+![Forever 1.60.1](https://img.shields.io/badge/Forever-1.60.1-c69b3a) [![Latest Release](https://img.shields.io/github/release-date/BazAddons/BazFish?label=Latest%20Release&color=2ea44f)](https://github.com/BazAddons/BazFish/releases/latest) [![Build](https://github.com/BazAddons/BazFish/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/BazAddons/BazFish/actions/workflows/release.yml) [![website bazaddons.com](https://img.shields.io/badge/website-bazaddons.com-e8590c)](https://bazaddons.com)
 
 A fishing companion for World of Warcraft: Forever. Equip a pole to see what you can catch nearby and keep track of your haul.
 
@@ -16,13 +16,13 @@ A fishing companion for World of Warcraft: Forever. Equip a pole to see what you
 | Command | Does |
 | --- | --- |
 | `/bazfish` | Open settings |
-| `/bazfish open` | Open the panel to swap gear, or dismiss the preview |
+| `/bazfish toggle` or `/bazfish open` | Show or close the panel outside combat |
 | `/bazfish reset` | Start a fresh session and keep lifetime stats |
 | `/bazfish trace` | Toggle a 45-second fishing event log in chat |
 
 ## Installation
 
-Download the [source ZIP](https://github.com/BazAddons/BazFish/archive/refs/heads/main.zip), extract it and rename `BazFish-main` to `BazFish`. Place that folder inside `_forever_/Interface/AddOns/` and restart the game.
+Download the BazFish ZIP from the [latest release](https://github.com/BazAddons/BazFish/releases/latest). Extract the `BazFish` folder into `_forever_/Interface/AddOns/` and restart the game.
 
 Shared code comes from [BazLib](https://github.com/BazAddons/BazLib), included with BazFish.
 
@@ -46,14 +46,14 @@ Each nonempty fishing loot window counts as one catch, even if you leave loot be
 Open settings with `/bazfish` or right-click the title portrait.
 
 - **General** controls visibility, position lock, side tab position, opening tab, size, background opacity, artwork and font.
-- **Fishing** controls Space, countdown precision, bar direction and visual lure reminders.
+- **Fishing** controls automatic pole equipping, Space, countdown precision, bar direction and visual lure reminders.
 - **Catches** controls guide estimates, tooltips, names, sorting, haul percentages and the hourly rate. Choose items per hour to include stack quantities.
 
-The title-bar X closes the panel and releases Space. Gear stays equipped and tracking continues while the pole is equipped. Use `/bazfish open` or re-equip the pole to reopen the panel.
+The title-bar X closes the panel and releases Space. By default, gear stays equipped and tracking continues while the pole is equipped. Enable **Fishing → Restore weapons when closing BazFish** to re-equip the saved weapon and off-hand when you close with the X or macro after a cast. This works with either manual or automatic pole swaps made through BazFish. Hiding in combat leaves gear alone. Use `/bazfish open` or re-equip the pole to reopen the panel.
 
 ## Weapon swap
 
-Put `/bazfish open` in a macro and drag it to an action bar. Outside combat, the macro opens a preview without taking over Space. Use the round button beside **Equip pole** to save the equipped weapon and off-hand for this character and equip the first unlocked pole in your bags. Keep one free general bag slot for an off-hand. Click the same button, now showing your weapon, to restore your gear and close the panel. The separate cast button stays available while fishing. Running the macro again without a pole dismisses the preview.
+Put `/bazfish open` in a macro and drag it to an action bar. Enable **Fishing → Equip pole when opening BazFish** to equip the first unlocked pole when you run the macro outside combat. With this setting off (the default), the macro opens a preview without taking over Space. Use the round button beside **Equip pole** to save the equipped weapon and off-hand for this character and equip the first unlocked pole in your bags. Keep one free general bag slot for an off-hand. Click the same button, now showing your weapon, to restore your gear and close the panel. The separate cast button stays available while fishing. Press the macro again to close the panel. With both gear options enabled, the same macro equips your pole on open and restores your weapons on close.
 
 </details>
 
