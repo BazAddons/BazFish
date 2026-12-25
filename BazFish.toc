@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: BazFish
+## Notes: A fishing companion for WoW Forever.
+## Author: Baz4k
+## Version: 001
+## X-License: MIT
+## X-Copyright: Copyright (C) 2026 Baz Studios LLC
+## Category: Professions
+## SavedVariables: BazFishDB, BazFishJournal, BazFishLifetime, BazErrorsDB
+## SavedVariablesPerCharacter: BazFishGear
+## IconTexture: 136245
+
+Libs/BazSettings.lua
+Libs/BazShared.lua
+Libs/BazSkin.lua
+Libs/BazHost.lua
+Core.lua
+Gear.lua
+Guide.lua
+Options.lua
+Panel.lua
+Space.lua
