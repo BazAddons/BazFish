@@ -2,7 +2,8 @@
 ## Title: BazFish
 ## Notes: A fishing companion for WoW Forever.
 ## Author: Baz4k
-## Version: 001
+## Version: 002
+## X-Curse-Project-ID: 1903625
 ## X-License: MIT
 ## X-Copyright: Copyright (C) 2026 Baz Studios LLC
 ## Category: Professions
